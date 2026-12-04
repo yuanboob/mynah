@@ -163,3 +163,140 @@
 ---
 
 **本次整理结论：** 以唯一仓库为单位，正式保留 19 个项目；18 个在严格一年窗口内创建，1 个（Biz Novel Studio）虽持续更新但创建时间早于窗口。Pagekin/AI Novel Writer、Biz Novel Studio/AI-Novel-Writing-Assistant 均已合并；两个不同所有者的 novel-studio 则明确保留为两个独立项目。
+
+
+## 9. 全项目静态技术审核与综合排序（2026-12-04）
+
+### 9.1 审核范围与证据边界
+
+本轮对正式清单中的 **19 个唯一仓库**进行了第二轮静态审核：重新读取 GitHub 仓库元数据、默认分支 README、可获取的 LICENSE 和最近 Releases；重点核对产品形态、工作流完整性、结构化长篇数据、审稿/修订控制、发布与维护状态。
+
+**重要限制：本轮没有逐个克隆、安装、配置模型并实际跑完长篇生产任务。** 因此本节属于“公开仓库资料与工程证据的静态审核”，不是运行验收或文学质量实测。评分是研究决策辅助，不是客观行业认证；Stars 不直接计入评分。
+
+评分权重：
+- 可运行产品与交付成熟度：20%
+- 创作工作流覆盖度：20%
+- 长篇结构化记忆/人物/时间线/伏笔：20%
+- 审稿、修订、版本与作者控制：15%
+- 测试、恢复、可观测性和工程证据：15%
+- 维护、文档、发布与部署：10%
+
+### 9.2 综合排序：完成度 × 长篇研究价值
+
+| 排名 | 项目 | 综合分 | 完成度判断 | 研究价值判断 | 适合扮演的角色 |
+|---:|---|---:|---|---|---|
+| 1 | [Pagekin](https://github.com/EthanYoQ/Pagekin) | **93** | 很高 | 很高 | 最适合先作为实际创作工作台试用 |
+| 2 | [Xiaoyangy/novel-studio](https://github.com/Xiaoyangy/novel-studio) | **92** | 高 | 极高 | 最值得拆解的多 Agent 长篇引擎 |
+| 3 | [InkOS](https://github.com/Narcooo/inkos) | **91** | 很高 | 极高 | 最值得研究的综合 Agent 创作 Harness |
+| 4 | [StoryForge](https://github.com/yuanbw2025/storyforge) | **89** | 很高 | 高 | 多形态创作工作台与生产流程参考 |
+| 5 | [NarraLume](https://github.com/abligail/narralume) | **87** | 高 | 很高 | Story Bible、人工审批、版本与备份设计 |
+| 6 | [NovelCraft](https://github.com/Qziky/NovelCraft) | **86** | 中高 | 极高 | 最值得研究的可脚本化长篇状态机/CLI |
+| 7 | [NeuroBook](https://github.com/notnotype/neuro-book) | **85** | 中高（Canary） | 极高 | 事件溯源世界引擎、剧情认知矩阵、插件架构 |
+| 8 | [Oh Story](https://github.com/zenstory-ai/oh-story-claudecode) | **84** | 高（Skill 产品） | 高 | 中文网文生产方法、题材包和文件记忆 |
+| 9 | [bbaz123/novel-studio](https://github.com/bbaz123/novel-studio) | **82** | 中高 | 很高 | 轻量本地状态库、伏笔与一致性闸门 |
+| 10 | [chinese-novelist-skill](https://github.com/PenglongHuang/chinese-novelist-skill) | **81** | 高（Skill 产品） | 高 | 中文小说规划、章节生产与自动校验方法 |
+| 11 | [Reveric](https://github.com/looplj/reveric) | **80** | 高 | 中高 | 桌面创作及小说向短剧/视听内容转化 |
+| 12 | [Biz Novel Studio](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | **79** | 中高 | 高 | Agent + RAG + 小说生产流水线参考；创建时间不在一年窗口 |
+| 13 | [AuthorAI](https://github.com/KT-Society/AuthorAI) | **76** | 中 | 中高 | 本地六阶段创作、Canon 提取和风格/连贯性检查 |
+| 14 | [Novel Agent Harness](https://github.com/shoestealerz/novel-agent-harness) | **75** | Alpha | 极高（工程研究） | 不可变编辑提案、任务上下文、可靠性基准 |
+| 15 | [笔搭 novel-companion-bida](https://github.com/nex-coding2/novel-companion-bida) | **73** | 中 | 中高 | VS Code 内作者主笔、AI 建议、逐条采纳的审稿工作流 |
+| 16 | [Grizzly](https://github.com/HarishDvs/Grizzly) | **71** | 预发布 | 中高（编辑诊断） | 结构诊断、作者文风保护、少量可审阅修改提案 |
+| 17 | [AI Webnovel Writing Platform](https://github.com/xihabaike-glitch/ai-webnovel-writing-platform) | **69** | 早期可运行骨架，完整交付待验证 | 中高（流程治理） | 编辑部岗位、派单回执、质量闸门与投稿包设计 |
+| 18 | [Nova Novel](https://github.com/nyhxiaoning/nova-novel) | **66** | 早期 | 中 | 小说 IDE、Agent 与互动分支概念参考 |
+| 19 | [Autonovel](https://github.com/NousResearch/autonovel) | **52** | 早期/维护信号弱 | 中 | 自主生成流水线概念参考；缺少 LICENSE，暂不建议作为依赖 |
+
+**如何理解这张表：**
+- Pagekin 排第一，是因为它的桌面产品、安装包、章节蓝图、人物状态/关系时间线、伏笔到期提醒、审稿修稿和版本恢复已经形成作者可直接使用的闭环。v1.5.3 为正式 Release，且有 Windows/macOS 安装资产。
+- Xiaoyangy/novel-studio 排第二而非第一，不是技术价值不足，而是产品形态更偏工程化 CLI，版本仍在 0.x；它在角色 Agent、世界推演、章节冻结、逐章验收、正史提交和恢复协议上的研究价值极高。
+- InkOS 排第三，主要因其覆盖面、Harness、Agent 动作、结构化状态和多交互入口很完整；但它的适用范围比纯长篇小说更广，实际创作工作流需要按项目配置与模型能力验证。
+- StoryForge、NarraLume 的产品闭环较完整；前者多媒介能力强，后者尤其重视 Story Bible、候选修改、备份和作者审批。
+- NovelCraft 的产品外观不如桌面 IDE，但 CLI 工作流、状态账本、质量闸门、可回滚修订和自动化测试使其工程研究价值非常高。
+- NeuroBook 的功能设计很有深度，但截至核验日最新版本标注 Canary，升级前需要备份并验证数据迁移，不应将功能丰富等同于稳定版成熟度。
+- Skill 仓库（Oh Story、chinese-novelist-skill、Grizzly）与桌面应用/引擎不是同一类产品；不能因其流程完整就把它们当作独立数据库或可视化 IDE。
+
+### 9.3 产品完成度排名（只看可用产品成熟度）
+
+1. **Pagekin** — 正式桌面发行、跨平台安装包、章节蓝图、人物状态与关系时间线、伏笔到期提醒、审稿/修稿、回收站和章节重开。
+2. **StoryForge** — v4.0.12 正式发行、安装包和多形态工作台；长篇、短篇、剧本、漫画与世界引擎已有正式入口，但部分文字冒险/开放世界功能仍在开发。
+3. **InkOS** — CLI/TUI/Studio 多入口、统一 Harness、写作/审稿/修订/导出与结构化状态管理；范围较广，仍需实际验证安装与模型适配。
+4. **NarraLume** — 可独立手写、导入、Story Bible、AI 候选、审稿、版本、导出、快照与备份；产品流程完整，但 Release 迭代和近期维护频率低于前列。
+5. **Reveric** — 桌面应用和高频 v0.10.x 正式 Release，内容生产延伸到短剧/视听；若只写长篇小说，部分多媒体能力不是核心加分项。
+6. **NeuroBook** — 桌面版、CLI、插件 SDK、世界引擎和剧情追踪齐全，但 0.19.2 仍明确标注 Canary，功能可用不等于完整人工验收。
+7. **Xiaoyangy/novel-studio** — 可安装 Release、CLI、Dashboard、端到端写作/审核/修订/交付及回归测试；更像专业创作引擎而非普通作者桌面软件。
+8. **Oh Story** — 14 个 Skill、题材知识包、写作与审稿守卫、文件记忆和多 Agent 适配；依赖外部 Coding Agent 运行，不是独立桌面软件。
+9. **bbaz123/novel-studio** — 本地 Node.js + SQLite、零 npm 依赖、无需 API 即可体验；有稳定 v1.2.7 Release，但默认分支是 Experimental-Version-v1.0，需分开判断稳定版与开发线。
+10. **chinese-novelist-skill** — v2.4.0 Skill，具备多阶段问答、偏好记忆、并行模式、断点续写、章节检查修复和书房；不是完整小说编辑器。
+11. **NovelCraft** — CLI 结构完整，测试、类型检查、质量闸门和工作流细致；但当前无 GitHub Release，主要通过源码/uv 安装。
+12. **AuthorAI** — 本地 Web 工作台、六阶段流程、Canon/角色/世界/时间线和连贯性检查；尚无正式 Release，仍需实际安装验证。
+13. **笔搭** — 有 VS Code 安装包和较完整的文件化工作流，但 AI 执行主要通过 Kilo Code 等外部插件协作。
+14. **AI Webnovel Writing Platform** — 有 Docker/本地运行说明、作品/任务/派单/失败修复/质量闸门页面；README 自述“8/8 平台完成”，仍需逐页和端到端验收。
+15. **Novel Agent Harness** — Alpha 核心和 CLI 已开放，协议、测试和基准设计有深度；私有 Web 应用未开放，尚非完整作者产品。
+16. **Grizzly** — 预发布的 Skill 编辑器，强调诊断和作者控制，不负责完整写作生产。
+17. **Nova Novel** — 有 IDE/Agent 产品方向，但 Release、用户规模和维护证据较弱。
+18. **Biz Novel Studio** — 有完整生产链和 RAG/Agent 设计，但近期代码更新不能改变其仓库创建时间早于本次一年窗口；仍需核实安装包、测试和可重复部署。
+19. **Autonovel** — 早期自主生成流水线，仓库最近推送停留在 2026-03-20，且未发现 LICENSE；不建议作为生产底座。
+
+> 本排名以可见 Release、README、部署/安装说明、测试和版本管理为证据。不同产品形态的比较存在天然局限：Skill 不应因没有桌面 GUI 被判定为“缺陷”，但也不能与完整桌面工作台等量齐观。
+
+### 9.4 对《人间养真录》最有研究价值的技术排名
+
+这份排序优先考虑跨部曲事实、人物认知边界、修炼境界、法宝/资源、势力关系、历史时间线、伏笔和正史修改安全。
+
+| 技术优先级 | 项目 | 必须拆解的机制 | 借鉴目标 |
+|---:|---|---|---|
+| 1 | Xiaoyangy/novel-studio | 角色 Agent 的局部认知、目标/资源/压力决策；World Arbiter；弧规划冻结；逐章审稿；正史 promotion | 让人物按自身信息与动机行动，避免全知视角和剧情强行推进 |
+| 2 | NovelCraft | 作品圣经、角色动态状态、时间线、伏笔、事件日志、影响分析、状态提案与质量闸门 | 建立可查询、可验证、可回滚的小说事实账本 |
+| 3 | InkOS | Harness action、分层上下文、结构化状态、记忆检索、审稿 observation、原子提交与分支推演 | 统一规划/写作/审稿/修订工具协议，减少提示词堆叠 |
+| 4 | Pagekin | 章节蓝图、逐章人物状态与关系时间线、伏笔到期提醒、蓝图检查、已定稿章节重开前影响分析 | 直接支撑已有七部作品的跨部对齐、逐章修订与伏笔审查 |
+| 5 | NeuroBook | 事件溯源 World Engine、时间切面、角色/读者秘密认知矩阵、目标表、插件机制 | 回放任意章节时点的世界状态，追查事实变化来源 |
+| 6 | bbaz123/novel-studio | SQLite 状态数据、Story Bible、人物状态和伏笔连续性闸门 | 作为轻量、可本地部署的正史账本原型 |
+| 7 | Novel Agent Harness | 任务边界、不可变编辑提案、来源前置条件、证据回执、确定性可靠性基准 | 保证 AI 修订不静默覆盖正文，任何改动可审阅和撤销 |
+| 8 | NarraLume | Canon/关系/时间线/伏笔共用 Story Bible，候选变更、作者批准、运行检查点、备份 | 设计作者最终裁决和作品安全机制 |
+| 9 | Oh Story | 中文网文题材包、细纲、七类专职角色、读写守卫、作者真相/读者已知双时间线 | 建立中文网文写作规范和连载操作流程 |
+| 10 | chinese-novelist-skill | 三层问答、创作偏好记忆、并行 Agent、章节检查和修复 | 将中文小说创作方法封装为可复用 Skill |
+
+### 9.5 分项目审核结论（19 项全覆盖）
+
+1. **Pagekin — 强烈建议第一批实测。** 正式桌面发行、中文工作流成熟，1.5.3 修复大作品打开/导出/定稿性能和错误提示；1.5.0 已加入人物状态关系时间线、伏笔到期提醒、蓝图 AI 检查、定稿章节重开与后续影响检查。限制：自带模型为空，需要用户提供 API 或 Ollama；API 协议并非任意 URL+Key 都兼容。
+2. **Xiaoyangy/novel-studio — 强烈建议代码级研究。** README 描述了 Architect、Character Agent、World Arbiter、Planner、Drafter、Reviewer 分工，阶段化上下文、弧级推演、不可变产物、审核后才进入正史；有安装、Release、测试与恢复文档。限制：0.3.0 仍属早期版本，需验证长篇真实写作质量和本地模型成本。
+3. **InkOS — 强烈建议作为 Agent 架构参考。** 统一 CLI/TUI/Studio Harness，具有规划、写作、审稿、修订、状态结算、分支推演、导出和多种内容形态；README 描述 SQLite FTS5/BM25 检索投影与结构化 canonical state。限制：覆盖面广，需筛选纯长篇小说路径；模型与 Agent 运行环境影响结果。
+4. **StoryForge — 建议实测产品工作流。** v4.0.12 有正式 Release 和安装资产，长篇/短篇/剧本/漫画等入口较丰富，强调候选生成、作者确认、版本保护与运行证据。限制：多形态范围广，部分互动世界功能仍开发中；需要确认账号/遥测设置和本地数据边界。
+5. **NarraLume — 建议作为作者控制与数据安全标杆。** Story Bible、Canon、人物关系、时间线、伏笔、候选修改、审稿、版本、导入导出、快照和完整备份形成闭环；无模型也能手写管理作品。限制：当前可见 Release 为 v0.2.0，需关注后续维护和大项目性能。
+6. **NovelCraft — 建议优先做自动化集成原型。** CLI 有作品圣经、角色认知、事件日志、时间线、伏笔、影响分析、场景审核、修订提案、成书质量闸门；README 给出 pytest、覆盖率 80%、ruff、mypy 等验证命令。限制：尚无 GitHub Release，主要靠源码安装；静态测试声明需本地复跑。
+7. **NeuroBook — 高价值观察项目，暂缓作为唯一生产底座。** World Engine、时间切面、秘密矩阵、目标表、Agent 和插件体系非常贴合复杂世界观。限制：最新 0.19.2 仍标注 Canary，发布说明明确要求备份并提醒未必经过完整人工验收。
+8. **Oh Story — 中文网文方法论价值高。** 14 个 Skill、题材知识包、专职角色、读写守卫、文件记忆、伏笔和双时间线；适合写作方法与提示词流程。限制：它是 Agent Skill 包，不是独立的作品数据库/桌面 IDE；依赖所用 Coding Agent 的工具能力。
+9. **bbaz123/novel-studio — 适合低成本本地验证。** Node.js + SQLite、零 npm 依赖、无需 API 即可试用，聚焦 100+ 章人物状态、伏笔与连续性。限制：仓库默认分支为实验开发线，稳定 Release 与默认分支的功能不能混为一谈。
+10. **chinese-novelist-skill — 中文生成方法成熟。** v2.4.0，三层问答、偏好记忆、串行/并行/Agent Teams、断点续写、章节检查修复。限制：10–50 章的整书生成能力不代表已验证数百章/百万字连续性；它是 Skill，不是数据库。
+11. **Reveric — 适合跨媒介拓展。** v0.10.8 在 2026-12-01 发布，持续增加桌面创作、导入拆书、章节编辑以及图像/视频链路。限制：其核心差异化包含短剧和视听生产，若目标只是长篇文字小说，优先级低于前列。
+12. **Biz Novel Studio — 生产流水线参考。** README 定位包含 Agent、LangGraph/LangChain、RAG 和小说工作流。限制：创建于 2025-02-18，不属于近一年新建；在核验可安装包、端到端测试和模型/向量服务部署前，不宜直接作为底座。
+13. **AuthorAI — 值得试跑的本地工作台。** README 描述六阶段写作、角色/世界、Canon 提取、时间线、连贯性和风格检查。限制：没有可见 GitHub Release，API 元数据未自动识别 SPDX，需核对 MIT LICENSE 原文及安装过程。
+14. **Novel Agent Harness — 工程理念很强但仍是 Alpha。** 有任务上下文边界、不可变编辑提案、来源前置条件、状态变更提案和 Writer Harness Bench；README 报告开发套件 108/108 cells 完成、0.9960 分且无确定性安全失败。限制：该数据是项目自述的开发基准，不代表文学质量；私有 Web 应用未开放。
+15. **笔搭 — 作者控制流程值得借鉴。** VS Code 扩展，Markdown/YAML/JSON 文件化，人物/设定/伏笔/时间线，AI 审稿结果逐条接受/拒绝/合并，支持 MCP 只读工具。限制：主要依赖外部 AI 插件执行，不是独立生成引擎。
+16. **Grizzly — 适合编辑诊断，不适合作为主写作引擎。** 以问题定位、结构、记忆和文风保护为核心，输出小型可审阅修改建议，不替作者重写。限制：README 明确标注 pre-release，能力范围窄。
+17. **AI Webnovel Writing Platform — 流程治理思路值得看。** 任务派发、角色矩阵、回执、质量闸门、失败修复和投稿包有明确产品地图。限制：README 自述的平台完成度和交付闭环需要真实端到端验收；当前更像早期产品骨架。
+18. **Nova Novel — 观察名单。** 有 Agent IDE、结构化世界资料和互动故事定位。限制：截至本轮核验，Stars、Release 和近期提交证据都较弱，不宜仅凭功能描述排到成熟产品前列。
+19. **Autonovel — 暂不推荐纳入生产依赖。** 自主生成流水线思路有参考价值，但仓库最近推送日期为 2026-03-20，且未发现 LICENSE；公开可访问不等于获得复制、修改和商用授权。
+
+### 9.6 建议的实际选择
+
+如果现在只挑 3 个进行第一轮实测：
+- **Pagekin：真实写作工作台**——拿《人间养真录》已定稿章节做导入、人物时间线、伏笔提醒、蓝图检查和返修。
+- **Xiaoyangy/novel-studio：世界推演引擎**——用一段包含多角色、多势力、角色信息不对称的剧情，验证角色 Agent 和 World Arbiter 能否避免全知与因果错误。
+- **NovelCraft：状态账本与自动化底座**——导入同一批事实，测试人物境界/法宝/伤势/关系/时间线/伏笔状态提取、影响分析、修订提案和质量闸门。
+
+第二批再测试 **InkOS、NarraLume、NeuroBook、StoryForge**。其中 InkOS 重点看 Agent Harness；NarraLume 重点看作者审批和备份；NeuroBook 重点看事件溯源；StoryForge 重点看完整产品体验。
+
+**不建议现在就把任何单一项目认定为《人间养真录》的最终底座。** 更稳妥的路线是：先用 Pagekin 验证作者端工作流，以 NovelCraft 的状态账本/质量闸门作为可脚本化原型，吸收 Xiaoyangy/novel-studio 的角色认知和世界裁决机制，再评估是否用 InkOS 统一 Agent 编排。所有数据层都必须支持 Markdown/JSON/SQLite 导出、版本控制、批量校验和可回滚，避免被单一软件锁定。
+
+### 9.7 本轮主要核验来源
+
+- GitHub 仓库 API 元数据与默认分支 README：19 个仓库，核验日 2026-12-04。
+- [Pagekin README 与 1.5.x 功能说明](https://github.com/EthanYoQ/Pagekin)；[Pagekin Releases](https://github.com/EthanYoQ/Pagekin/releases)。
+- [InkOS README](https://github.com/Narcooo/inkos)；[InkOS Releases](https://github.com/Narcooo/inkos/releases)。
+- [Xiaoyangy/novel-studio README](https://github.com/Xiaoyangy/novel-studio)；[Releases](https://github.com/Xiaoyangy/novel-studio/releases)。
+- [StoryForge README](https://github.com/yuanbw2025/storyforge)；[Releases](https://github.com/yuanbw2025/storyforge/releases)。
+- [NarraLume README](https://github.com/abligail/narralume)；[Releases](https://github.com/abligail/narralume/releases)。
+- [NovelCraft README](https://github.com/Qziky/NovelCraft)。
+- [NeuroBook README](https://github.com/notnotype/neuro-book)；[Releases](https://github.com/notnotype/neuro-book/releases)。
+- [Oh Story README](https://github.com/zenstory-ai/oh-story-claudecode)；[Novel Agent Harness README](https://github.com/shoestealerz/novel-agent-harness)。
+
