@@ -1,222 +1,165 @@
-# GitHub 开源 AI 小说创作项目全景研究
+# GitHub 开源 AI 小说创作项目清单（去重版）
 
-> 整理日期：2026-12-04  
-> 目标：汇总本次研究中对话提及的候选项目，并补充 GitHub 官方 Topic 目录，供中文长篇网文创作、技术选型与二次开发参考。  
-> **核验口径：** 本文为候选项目研究目录，不代表已对全部仓库完成逐项代码审计或统一基准测试。Stars、创建日期、最近活跃时间、许可证和功能状态均可能变化；应以仓库当前页面、README、LICENSE、提交记录和 Release 为准。此前对话中出现过的部分数字未经本次逐项复核，因此不作为确定数据引用。
+> **核验基准日：2026-12-04**  
+> **严格检索窗口：2025-12-04 至 2026-12-04**  
+> 本文已按 GitHub 仓库身份去重，并以仓库 API 元数据、默认分支 README 和关键 LICENSE 文件复核。Stars、Forks、推送日期为核验日快照，之后会变化。README 功能描述属于项目自述，不等于本次已安装运行验证。
 
-## 1. 新增发现入口：GitHub ai-novel Topic
+## 1. 去重规则与结论
 
-- GitHub Topic：<https://github.com/topics/ai-novel>
-- 用途：发现被 GitHub 用户标记为 `ai-novel` 的公开仓库，适合持续补充项目池。
-- 使用方法：按仓库近期提交、Stars/Forks、README、许可证、Issue/PR 活跃度逐项筛选；同时查看相关 Topics、仓库依赖和 Releases。
-- 局限：Topic 是用户自行添加的标签，不是 GitHub 官方认证目录，也不保证收录完整、准确或活跃项目；部分相关项目可能使用 `novel-writing`、`fiction-writing`、`story-generation`、`writing-assistant`、`llm`、`agent` 等其他标签。
-- 研究建议：将该 Topic 作为**持续发现入口**，而非项目质量排名或完整项目清单。
+本清单按**唯一 GitHub 仓库（owner/repository）**计数，而不是按产品别名、仓库简称、Skill/桌面端/CLI 子形态分别计数。
 
-## 2. 推荐研究顺序
+### 已合并的重复名称或别名
 
-以下排序是面向“中文长篇小说生产系统”的研究优先级，不是基于统一基准测试得出的质量排名。
-
-| 排名 | 项目 | 项目类型 | 优先研究原因 | 核验状态 |
-|---:|---|---|---|---|
-| 1 | InkOS | 多 Agent 故事创作系统 | Agent 编排、故事记忆、写作与审稿工作流 | 有仓库地址；元数据待复核 |
-| 2 | Pagekin（书童） | 小说桌面创作工作台 | 章节蓝图、人物/时间线、伏笔和修订流程 | 有仓库地址；元数据待复核 |
-| 3 | chinese-novelist-skill | 中文小说 Agent Skill | 中文网文创作流程、提示词与技能编排 | 有仓库地址；元数据待复核 |
-| 4 | AI Novel Writing Assistant | AI 小说生产工作流 | 研究规划、生成、审稿与修订闭环 | 有仓库地址；与 Biz Novel Studio 关系待核实 |
-| 5 | novel-studio（Xiaoyangy） | 多 Agent 小说引擎 | RAG、长程记忆、逐章审核和断点恢复 | 有仓库地址；元数据待复核 |
-| 6 | Oh Story | 中文网文 Agent Skill | 网文拆解、规划、章节创作和连载流程 | 有仓库地址；元数据待复核 |
-| 7 | NeuroBook | 小说 IDE / 工程化工作台 | 将小说作为长期维护的工程项目管理 | 有仓库地址；成熟度待实测 |
-| 8 | NarraLume | 小说协作与审稿工作台 | Story Bible、版本差异、作者确认式修改 | 有仓库地址；元数据待复核 |
-| 9 | Reveric | 小说/短剧多媒介创作工具 | 研究故事向短剧及视觉叙事的转换 | 有仓库地址；功能待实测 |
-| 10 | StoryForge | 多形态故事创作工作室 | 研究小说、剧本等多形态内容生产 | 地址与项目身份待核验 |
-| 11 | Autonovel | 自主式小说生产流水线 | 研究自动规划、生成、评价、修订流程 | 有仓库地址；元数据待复核 |
-
-## 3. 有明确候选仓库地址的项目
-
-### 3.1 InkOS
-- 仓库：<https://github.com/Narcooo/inkos>
-- 类型：多 Agent 故事/小说创作系统。
-- 对话中提及的方向：世界观与人物管理、剧情规划、长期故事记忆、章节写作、审稿修订，以及 CLI/TUI/Web Studio 等交互形态。
-- 重点检查：Agent 角色与调用链、记忆写入/检索策略、章节状态管理、审稿能否定位原文并形成可审阅修改。
-
-### 3.2 Pagekin（书童）
-- 仓库：<https://github.com/EthanYoQ/Pagekin>
-- 类型：中文小说桌面创作工作台。
-- 对话中提及的方向：粗纲/细纲、章节蓝图、人物与时间线、伏笔管理、正文生成、审稿修稿、参考作品拆解。
-- 重点检查：章节蓝图数据结构、人物状态如何跨章更新、伏笔状态如何追踪、修订是否支持版本回滚。
-- 地址口径：本清单采用 `EthanYoQ/Pagekin`；此前对话曾出现另一条疑似地址，未采用。
-
-### 3.3 chinese-novelist-skill
-- 仓库：<https://github.com/PenglongHuang/chinese-novelist-skill>
-- 类型：中文小说创作 Agent Skill，而非完整桌面软件。
-- 对话中提及的方向：世界观/人物/大纲设计、分章生成、续写记忆、Agent 协作、检查与修复。
-- 重点检查：Skill 文件结构、提示词版本、上下文注入方式、自动化测试及不同 Agent 环境兼容性。
-
-### 3.4 AI Novel Writing Assistant
-- 仓库：<https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant>
-- 类型：AI 小说创作与生产工作流。
-- 对话中提及的方向：创意/世界观/人物/剧情规划、RAG、章节生成、审核修复及桌面工作流。
-- 重点检查：RAG 切分与检索、章节生成输入、审稿结果如何回写、自动修复是否支持人工确认。
-- 待核实：Biz Novel Studio 是否为同一项目、旧名、产品名或独立仓库；确认前不要重复计数。
-
-### 3.5 novel-studio（Xiaoyangy）
-- 仓库：<https://github.com/Xiaoyangy/novel-studio>
-- 类型：Go 语言小说生成/多 Agent 引擎。
-- 对话中提及的方向：多智能体推演、剧情弧规划、RAG 长程记忆、逐章审核、断点恢复、OpenAI 兼容模型及向量数据库。
-- 重点检查：RAG 检索策略、章节状态持久化、断点恢复边界、Agent 间共享状态和审核规则。
-
-### 3.6 Oh Story
-- 仓库：<https://github.com/zenstory-ai/oh-story-claudecode>
-- 类型：中文网文 Agent 技能包。
-- 对话中提及的方向：网文分析、参考作品拆解、总纲/细纲、章节创作、伏笔和文风控制。
-- 重点检查：技能目录、命令/子 Agent 定义、连载上下文如何持久化、对其他 Agent 环境的兼容情况。
-
-### 3.7 NeuroBook
-- 仓库：<https://github.com/notnotype/neuro-book>
-- 类型：工程化小说 IDE / 创作项目工作台。
-- 对话中提及的方向：Markdown 小说项目、本地文件管理、AI Agent、插件扩展及剧情资料管理。
-- 重点检查：文件格式是否开放、项目数据是否可迁移、插件接口、版本控制和写作数据安全。
-
-### 3.8 NarraLume
-- 仓库：<https://github.com/abligail/narralume>
-- 类型：AI 小说协作、Story Bible 与版本审阅工作台。
-- 对话中提及的方向：人物关系、时间线、伏笔、章节生成、修改候选、差异对比及备份导出。
-- 重点检查：Story Bible 是否为结构化数据、AI 修改是否保留原稿、版本差异能否追溯到具体设定和审稿意见。
-- 注意：此前对话对其许可证的说法存在冲突，必须查看仓库当前 LICENSE，不沿用旧结论。
-
-### 3.9 Reveric
-- 仓库：<https://github.com/looplj/reveric>
-- 类型：小说、短剧和视觉叙事协作工具。
-- 对话中提及的方向：小说/短剧剧本、故事板、视觉化导演工作台及 Agent 辅助编辑。
-- 重点检查：小说到剧本/分镜转换的数据模型、文本与视觉资产的关联、长篇故事连续性如何保持。
-
-### 3.10 StoryForge
-- 对话中曾给出的候选地址：<https://github.com/yuanbw2025/storyforge>
-- 类型：多形态 AI 故事创作工作室（项目身份待核验）。
-- 对话中提及的方向：小说、剧本、漫画、短剧或 RPG 故事。
-- **注意：在核验仓库身份、README 和代码内容前，不应将该地址视为已确认的官方项目入口。**
-
-### 3.11 Autonovel
-- 仓库：<https://github.com/NousResearch/autonovel>
-- 类型：自主式小说生产流水线。
-- 对话中提及的方向：自动生成世界观/人物/大纲/章节，自动评价与修订，并输出电子书格式。
-- 重点检查：生成—评价—修订循环、质量门槛、失败重试、成本控制、中文语言适配及结果可复现性。
-
-## 4. 地址或身份尚未核实的候选项目
-
-以下名称在本次对话中出现过，但没有取得足够可靠的官方仓库地址或身份信息。这里保留为待查清单，不猜测仓库所有者和 URL。
-
-| 项目名称 | 对话中描述的方向 | GitHub 搜索入口 | 下一步核验 |
-|---|---|---|---|
-| Chinese-WebNovel-Skill | 中文网文 Agent Skill | <https://github.com/search?q=Chinese-WebNovel-Skill&type=repositories> | 确认准确仓库、创建时间和技能内容 |
-| Easy Writing | 本地 AI 网文桌面软件 | <https://github.com/search?q=%22Easy+Writing%22+novel+AI&type=repositories> | 以 README/界面/提交记录确认项目身份 |
-| Goink | AI 小说创作与记忆管理 | <https://github.com/search?q=Goink+novel+AI&type=repositories> | 确认仓库是否存在及是否为小说项目 |
-| Vela | 带 RAG 的 AI 小说 IDE | <https://github.com/search?q=Vela+AI+novel+RAG&type=repositories> | 排除同名项目，确认官方仓库 |
-| NovelClaw | 长篇小说 AI 工作台 | <https://github.com/search?q=NovelClaw&type=repositories> | 核对项目身份、功能和许可证 |
-| QianBi-Novel | AI 网文协作创作工具 | <https://github.com/search?q=QianBi-Novel&type=repositories> | 核对仓库地址、中文功能及活跃度 |
-| Biz Novel Studio | AI 小说全流程工作台 | <https://github.com/search?q=%22Biz+Novel+Studio%22&type=repositories> | 确认是否与 AI Novel Writing Assistant 为同一项目 |
-
-## 5. 横向技术评估框架
-
-不要只按 Stars 排名。对长篇网文真正有价值的能力应按统一标准实测。
-
-| 评估维度 | 核心检查问题 | 建议证据 |
+| 原先容易重复计数的名称 | 统一保留的项目 | 去重依据 |
 |---|---|---|
-| 长篇记忆 | 能否在多卷、数百章后准确召回设定和事件？ | 检索测试、记忆存储结构、跨章问答 |
-| 世界观管理 | 设定是否结构化、可追踪、可版本化？ | 数据模型、导入导出、设定冲突测试 |
-| 人物状态 | 年龄、境界、关系、伤势、能力等是否随剧情更新？ | 人物状态快照、事件日志 |
-| 时间线 | 能否发现年龄、日期、事件顺序冲突？ | 时间线数据、自动一致性检查 |
-| 伏笔管理 | 能否记录埋设、强化、回收、废弃状态？ | 伏笔台账、回收追踪测试 |
-| 章节规划 | 是否支持章目标、场景、冲突、转折和钩子？ | 章节蓝图与实际正文对照 |
-| 审稿修订 | 能否给出定位明确、可执行、可回滚的修改建议？ | 审稿报告、差异补丁、版本历史 |
-| 可控性 | 能否约束文风、视角、节奏、设定边界？ | 提示词配置、生成对照实验 |
-| 工程质量 | 是否易部署、可测试、可备份、可迁移？ | 测试、CI、文档、数据格式 |
-| 成本与模型 | 是否支持多模型、上下文预算和失败重试？ | 模型适配层、日志、成本统计 |
+| AI Novel Writer、书童、Pagekin | **Pagekin** — `EthanYoQ/Pagekin` | README 明确写明“原名 AI 小说作家 / AI Novel Writer”；这是同一产品，不另计一项。 |
+| AI-Novel-Writing-Assistant、Biz Novel Studio | **Biz Novel Studio** — `ExplosiveCoderflome/AI-Novel-Writing-Assistant` | 仓库 README 的产品标题为 Biz Novel Studio；按同一仓库、同一产品合并，只保留一个条目。 |
+| Xiaoyangy/novel-studio、bbaz123/novel-studio | **保留为两个项目** | 两个不同 owner、不同仓库、不同代码与技术路线，不是重复项目。必须写全仓库所有者以免混淆。 |
+| InkOS Studio、TUI、CLI 等入口 | **InkOS** — `Narcooo/inkos` | 属于同一个仓库/产品的不同交互形态，不拆成多个项目。 |
+| Oh Story 的 Skill、在线工作台入口 | **Oh Story** — `zenstory-ai/oh-story-claudecode` | 本清单只计这个开源 Skill 仓库；在线产品不另作为一个 GitHub 项目重复计数。 |
 
-## 6. 面向《人间养真录》的系统建设建议
+### 清理结果
 
-建议将工具能力拆为可组合模块，不依赖单一项目包办全部工作：
+- 当前确认的唯一候选仓库：**19 个**。
+- 其中在严格一年窗口内创建：**18 个**。
+- 创建时间早于窗口、但窗口内仍有实质更新：**1 个**（Biz Novel Studio）。
+- 不再将“Biz Novel Studio”作为 AI-Novel-Writing-Assistant 之外的第二个项目。
+- 不再将 Pagekin 的旧产品名“AI Novel Writer”作为独立项目。
+- 未能确认官方仓库或无法证明是小说创作项目的名称，移出正式项目清单，见第 5 节。
 
-1. **世界观数据库**：地理、势力、组织、功法、法器、资源、规则与设定版本。
-2. **人物状态数据库**：人物身份、年龄、境界、能力、关系、伤病、物品、当前目标和状态变更记录。
-3. **剧情事件时间线**：事件发生时间、地点、参与者、前置条件、结果及其影响章节。
-4. **伏笔台账**：伏笔编号、首次埋设、强化节点、预期回收窗口、实际回收章节和未回收风险。
-5. **章节蓝图**：章节目标、冲突、场景、信息增量、人物变化、爽点/情绪点、章末钩子。
-6. **审稿与修订闭环**：结构审查、逻辑审查、人物审查、设定审查、语言审查；建议以可追踪修改项和差异补丁交付，不直接覆盖原稿。
-7. **跨卷一致性审核**：逐卷建立事实基线，检查人物状态、境界体系、时间线、物品归属、势力关系和伏笔回收。
+## 2. 唯一项目总表
 
-## 7. 项目核验与持续更新清单
+**数据口径：** Created 为 GitHub `created_at` 日期；Pushed 为最近一次仓库推送日期；Stars/Forks 为 2026-12-04 API 快照。许可证优先依据仓库 LICENSE 文件；没有 LICENSE 或 GitHub 未识别时明确标注。项目在一年窗口内创建，不代表其已成熟或已完成实际部署测试。
 
-对每个候选仓库统一记录：
+| # | 项目（唯一仓库） | 创建日期 | 最近推送 | Stars / Forks | LICENSE | 一句话定位 |
+|---:|---|---|---|---:|---|---|
+| 1 | [InkOS](https://github.com/Narcooo/inkos) | 2026-03-12 | 2026-11-30 | 11,588 / 2,079 | AGPL-3.0 | 多形态故事创作 Agent，覆盖小说、剧本、互动内容、记忆、审稿和修订。 |
+| 2 | [Pagekin（书童）](https://github.com/EthanYoQ/Pagekin) | 2026-06-20 | 2026-12-04 | 3,057 / 376 | GPL-3.0 | Windows/macOS 长篇小说工作台，章节蓝图、人物时间线、伏笔、审稿和修稿。 |
+| 3 | [chinese-novelist-skill](https://github.com/PenglongHuang/chinese-novelist-skill) | 2026-01-25 | 2026-11-25 | 6,015 / 830 | MIT | 中文小说 Agent Skill，递进问答、创作偏好记忆、中断续写、章节检查与修复。 |
+| 4 | [Oh Story](https://github.com/zenstory-ai/oh-story-claudecode) | 2026-04-22 | 2026-12-04 | 9,138 / 1,290 | MIT | 网文写作 Skill，扫榜拆文、大纲细纲、连载、伏笔追踪、去 AI 味和封面流程。 |
+| 5 | [Xiaoyangy/novel-studio](https://github.com/Xiaoyangy/novel-studio) | 2026-07-06 | 2026-09-23 | 172 / 30 | Apache-2.0 | Go、本地优先的多 Agent 长篇引擎，角色决策、世界推演、RAG、正史与断点恢复。 |
+| 6 | [bbaz123/novel-studio](https://github.com/bbaz123/novel-studio) | 2026-09-02 | 2026-11-23 | 9 / 5 | MIT | Node.js + SQLite 本地写作工作台，人物状态、Story Bible、伏笔和连续性检查。 |
+| 7 | [Nova Novel](https://github.com/nyhxiaoning/nova-novel) | 2026-06-13 | 2026-08-29 | 3 / 0 | Apache-2.0 | Agent 小说 IDE，结构化资料库、互动故事、剧情分支和版本管理。 |
+| 8 | [NeuroBook](https://github.com/notnotype/neuro-book) | 2026-04-05 | 2026-12-03 | 821 / 80 | AGPL-3.0 | 插件化长篇小说 IDE，Markdown 工作台、事件溯源世界观、情节追踪和 Agent 辅助编辑。 |
+| 9 | [NarraLume](https://github.com/abligail/narralume) | 2026-08-20 | 2026-10-22 | 128 / 33 | Apache-2.0 | Story Bible、章节版本、AI 协作与审稿；AI 修改保持候选状态，由作者确认。 |
+| 10 | [Reveric（幻界）](https://github.com/looplj/reveric) | 2026-10-22 | 2026-12-01 | 1,127 / 271 | AGPL-3.0 | Agent Native 小说/短剧桌面创作工作台，面向从小说到视听内容的生产。 |
+| 11 | [StoryForge（故事熔炉）](https://github.com/yuanbw2025/storyforge) | 2026-04-13 | 2026-12-04 | 1,069 / 177 | MIT | AI 小说创作工作台；需进一步检查其长篇资料管理与连续性能力。 |
+| 12 | [Autonovel](https://github.com/NousResearch/autonovel) | 2026-03-14 | 2026-03-20 | 1,714 / 333 | **未发现 LICENSE** | Hermes Agent 的自主小说生成流水线；最近推送较早，维护活跃度需重点复查。 |
+| 13 | [NovelCraft](https://github.com/Qziky/NovelCraft) | 2026-06-29 | 2026-07-10 | 1 / 2 | MIT | 中文长篇小说 CLI，项目圣经、人物状态、时间线、伏笔、场景审核和成书导出。 |
+| 14 | [Grizzly](https://github.com/HarishDvs/Grizzly) | 2026-06-12 | 2026-08-04 | 1 / 0 | MIT | 面向小说作者的诊断型 Skill，强调结构、记忆、定位问题和作者控制修改。 |
+| 15 | [AuthorAI](https://github.com/KT-Society/AuthorAI) | 2026-09-11 | 2026-09-29 | 0 / 0 | MIT（LICENSE 文件） | 本地作者工作台，故事板、角色、世界构建、连贯性和风格检查。 |
+| 16 | [笔搭 novel-companion-bida](https://github.com/nex-coding2/novel-companion-bida) | 2026-07-12 | 2026-07-23 | 3 / 0 | MIT | VS Code 扩展，以章节流程管理人物卡、设定、伏笔、时间线和 AI 审稿。 |
+| 17 | [AI Webnovel Writing Platform](https://github.com/xihabaike-glitch/ai-webnovel-writing-platform) | 2026-07-01 | 2026-07-09 | 0 / 0 | MIT | 面向网文投稿生产的 AI 编辑部工作流，平台策略、多人设模型岗位、质量闸门和投稿包。 |
+| 18 | [Novel Agent Harness](https://github.com/shoestealerz/novel-agent-harness) | 2026-07-12 | 2026-07-17 | 0 / 0 | MIT | 长篇写作 Agent Harness，任务上下文、不可变修改提案、验证、审阅和可逆提交。 |
+| 19 | [Biz Novel Studio（仓库名 AI-Novel-Writing-Assistant）](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | **2025-02-18** | 2026-12-04 | 3,616 / 682 | AGPL-3.0 | 全流程 AI 小说工作台，React/Vite、LangChain/LangGraph、Qdrant RAG、Agent 和桌面版。**创建时间早于本次一年窗口，不能称为窗口内新建项目。** |
 
-- 仓库是否存在、是否为官方项目、默认分支。
-- GitHub 创建时间与首次公开时间（若可判断），不要混为一谈。
-- 最近一次 Commit、最近一次 Release，以及近 90/365 天提交情况。
-- 当前 Stars、Forks、Open Issues、近期 PR。
-- LICENSE 文件及其适用范围；不能只看 README 徽章。
-- README 所列功能与主分支实际代码是否一致。
-- 安装步骤能否复现，是否有测试、CI 和可运行示例。
-- 数据存储方式、模型接口、向量库、部署方式及隐私风险。
+## 3. 按用途归类（不重复计数）
 
-**更新原则：** 先核实仓库身份和当前代码，再评价功能；把“已实现”“实验性”“路线图”分开记录。许可证、活跃度和 Stars 均为动态信息，更新文档时注明核验日期。
+### A. 长篇小说引擎与世界/人物连续性
 
+- **Xiaoyangy/novel-studio**：更偏“世界模拟—角色 Agent 决策—章节合同—正文审核—正史入库”的可恢复流水线。值得重点研究其角色认知边界、因果推演和章节状态封存。
+- **bbaz123/novel-studio**：更偏轻量本地状态管理，Story Bible、人物状态、伏笔和连续性检查。README 标注当前稳定 Release 为 v1.2.7，仓库默认分支是 Experimental-Version-v1.0；评估时要区分稳定 Release 与开发分支。
+- **NovelCraft**：以 CLI 和项目工作区组织大纲、场景、状态账本、审核、修订与导出；适合研究可脚本化、可自动化的创作流水线。
+- **NeuroBook**：以 IDE/插件和事件溯源方式管理设定与剧情，值得研究事件记录、插件边界和长篇资料组织。
+- **Pagekin**：偏成熟桌面工作台，重点看章节蓝图、人物时间线、伏笔追踪与逐章修订。
+- **NarraLume**：偏作者掌控的完整写作工具，值得研究候选修改、版本差异和人工确认机制。
 
-## 8. 补充候选：2025-12-04 至 2026-12-04 检索窗口
+### B. 中文网文方法与 Agent Skills
 
-本节纳入用户补充的候选项目。GitHub 仓库搜索已确认下列仓库地址对应公开仓库（检索日期：2026-12-04）；但仓库存在不等于项目已完成代码审查，也不自动证明其创建于本节所列的一年窗口。**创建日期、近一年提交活跃度、许可证、Stars/Forks、README 功能与可运行性仍须逐项核验**，因此不沿用未经独立复核的数字和许可证声明。
+- **chinese-novelist-skill**：中文创作方法、递进问答、偏好记忆、章节衔接、检查修复。
+- **Oh Story**：网文市场研究、拆文、总纲/细纲、连载与包装流程。
+- **Grizzly**：以诊断和编辑建议为主，不以自动代写为核心；适合研究“少量、可定位、可采纳”的编辑输出。
+- **InkOS**：覆盖范围更广，除小说外还包括剧本、互动叙事和翻译；研究其多 Agent 与故事记忆的通用架构。
 
-### 8.1 优先候选
+### C. 多形态内容生产与桌面工作台
 
-| 项目 | 仓库 | 对话中提供的定位 | 研究重点 | 状态 |
-|---|---|---|---|---|
-| AI-Novel-Writing-Assistant | <https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant> | 全流程小说生产、多 Agent、世界观、RAG、章节审核 | 从创意到章节的生产链路、RAG、审稿回写 | 仓库入口已列入前文；功能/许可证待代码核验 |
-| novel-studio（Xiaoyangy） | <https://github.com/Xiaoyangy/novel-studio> | Go、多 Agent 世界推演、角色决策、长程记忆、正史管理 | 角色 Agent、事件因果、状态持久化、断点恢复 | 与下方 bbaz123/novel-studio 是不同仓库 |
-| chinese-novelist-skill | <https://github.com/PenglongHuang/chinese-novelist-skill> | 中文小说生成、分批章节生产、创作记忆、悬念设计 | 中文网文方法、Skill 编排、自动校验 | 创建日期和 MIT 声明需以 GitHub 元数据及 LICENSE 复核 |
-| Nova Novel | <https://github.com/nyhxiaoning/nova-novel> | 小说 IDE、Agent、互动故事、剧情分支、结构化资料库 | 世界观/角色/地点/势力/物品模型、分支叙事、版本管理 | 已确认公开仓库入口；Beta 版本号及功能范围待 Release/代码核验 |
-| novel-studio（bbaz123） | <https://github.com/bbaz123/novel-studio> | 本地优先、Node.js + SQLite，聚焦人物状态、伏笔与世界观连续性 | 本地数据模型、正史与伏笔追踪、状态一致性检查 | 已确认公开仓库；默认分支为 Experimental-Version-v1.0，须特别核查实验分支成熟度 |
+- **Biz Novel Studio**：较完整的小说生产工作台，README 声明使用 LangGraph/LangChain、Qdrant RAG；需验证实际代码与模型成本。
+- **StoryForge**：小说工作台，需实测结构化资料管理和连续性检查的深度。
+- **Nova Novel**：IDE、结构化资料库、互动叙事和剧情分支。
+- **Reveric**：小说与短剧工作流，适合研究跨媒介内容生产。
+- **AuthorAI**：本地作者工作台，从故事板、草稿到连贯性和风格检查。
+- **AI Webnovel Writing Platform**：平台导向的网文编辑部、投稿包和失败修复流程。
+- **笔搭**：将 AI 辅助工作流嵌入 VS Code，强调 AI 只提出建议、作者逐条确认。
+- **Novel Agent Harness**：研究 Agent 任务协议、上下文约束、补丁与可逆审阅。
+- **Autonovel**：自主生成流水线概念值得参考，但没有 LICENSE，且最近推送日期为 2026-03-20；在许可和维护情况澄清前，不建议直接作为可商用依赖。
 
-### 8.2 其他候选项目
+## 4. 面向《人间养真录》的优先研究顺序
 
-以下仓库地址已通过 GitHub 仓库搜索确认存在且公开；其余功能描述来自本次补充材料，仍应以 README 和代码为准。
+下面是**技术研究优先级**，不是按 Stars 排名，也不是实测质量排名。
 
-| 项目 | 仓库 | 候选用途 | 初步核验备注 |
-|---|---|---|---|
-| NovelCraft | <https://github.com/Qziky/NovelCraft> | 中文长篇小说 CLI、大纲与逐章写作 | 公开仓库；需核对语言、CLI 工作流和近一年提交 |
-| Grizzly | <https://github.com/HarishDvs/Grizzly> | 小说结构诊断、创作记忆 | 公开仓库；需确认是否专为小说创作设计 |
-| AuthorAI | <https://github.com/KT-Society/AuthorAI> | 本地 AI 作者工作台、世界观、角色与审稿 | 公开仓库；需核对本地运行方式、模型依赖和审稿实现 |
-| novel-companion-bida | <https://github.com/nex-coding2/novel-companion-bida> | VS Code 小说创作辅助 | 公开仓库；需检查扩展形态、兼容版本与维护情况 |
-| ai-webnovel-writing-platform | <https://github.com/xihabaike-glitch/ai-webnovel-writing-platform> | 多模型编辑、网文工作流与质量检查 | 公开仓库；需验证工作流是否完整、质量检查是否可复现 |
-| novel-agent-harness | <https://github.com/shoestealerz/novel-agent-harness> | 长篇小说 Agent、编辑与翻译 | 公开仓库；默认分支为 dev，需确认开发状态及部署说明 |
+| 优先级 | 项目 | 优先研究模块 | 为什么值得研究 |
+|---:|---|---|---|
+| 1 | Xiaoyangy/novel-studio | 多 Agent 世界推演、角色认知、事件因果、正史提交 | 对复杂势力、人物动机和跨卷因果最有针对性。 |
+| 2 | Pagekin | 章节蓝图、人物时间线、伏笔追踪、逐章审修 | 与现有多部曲逐章精修、跨部对齐工作直接相关。 |
+| 3 | bbaz123/novel-studio | 人物状态、Story Bible、伏笔账本、一致性闸门 | 适合构建低依赖、可本地掌控的正史和状态层。 |
+| 4 | NovelCraft | 事件日志、状态账本、场景审查、可回滚修订 | CLI 可脚本化，适合与自动审稿工具组合。 |
+| 5 | NeuroBook | 事件溯源世界观、插件体系、情节追踪 | 适合把设定变更和剧情事实变成可追踪数据。 |
+| 6 | chinese-novelist-skill | 中文网文方法、章节钩子、创作记忆与校验 | 提供中文创作流程和 Agent 技能层。 |
+| 7 | InkOS | Agent 编排、记忆、审稿与修订 | 可作为综合工作流和多 Agent 架构参考。 |
+| 8 | Oh Story | 扫榜、拆文、细纲和连载方法 | 偏商业网文流程和内容包装。 |
 
-### 8.3 暂未确认的候选
+**建议不要一开始就选一个项目做整套底座。** 可以将 Pagekin 的章节工作流、Xiaoyangy/novel-studio 的因果与 Agent 思路、bbaz123/novel-studio 或 NovelCraft 的本地状态账本、chinese-novelist-skill 的中文写作方法拆开评估，再决定是否集成或自研。
 
-- **obsidian-knowledge-vault**：补充材料给出的地址为 <https://github.com/zhouqun197746/obsidian-knowledge-vault>。本次 GitHub 仓库搜索未能确认该仓库，暂不列为已确认项目。可从 <https://github.com/search?q=obsidian-knowledge-vault&type=repositories> 继续查找并核对所有者、仓库状态及其与 AI 小说编排的关系。
+## 5. 移出正式清单的名称
 
-### 8.4 一年窗口的严格筛选规则
+以下名称此前出现过，但在本次核验中没有确认到可唯一识别的官方仓库，或其与已确认项目是别名/产品名关系。**不再作为独立项目计数**：
 
-本专题的时间窗口为 **2025-12-04 至 2026-12-04**。后续维护时应把项目分成三类，避免将“最近有更新”误判为“最近一年新开源”：
-
-1. **窗口内新建**：GitHub `created_at` 落在上述区间，且能确认仓库公开可访问。
-2. **窗口内首次开源/公开**：仓库可能更早创建，但能找到窗口内首次公开、首次发布或首次开放源代码的可靠证据；需记录证据来源。
-3. **窗口内持续活跃**：仓库创建或开源时间更早，但近一年有实质性提交、Release 或维护活动。此类项目可纳入参考池，但不得标注为“最近一年新开源”。
-
-对每个项目还应单独标记：
-- **开源完整度**：完整开源、部分开源/源码可见但关键服务闭源、仅提供 Skill/提示词、仅开放客户端。
-- **运行依赖**：是否必须配置付费模型 API；是否支持本地模型；是否依赖云端专有服务。
-- **商业使用边界**：以当前 LICENSE 和第三方依赖许可证为准；README 中写“free”不代表开源，也不代表可自由商用。
-- **能力证据等级**：README 宣称、代码可见、测试通过、实际部署验证，四者分别记录。
-
-### 8.5 更新后的重点技术对照
-
-| 技术方向 | 首要研究对象 | 对《人间养真录》的潜在价值 |
+| 名称 | 处理 | 原因 |
 |---|---|---|
-| 全流程小说生产 | AI-Novel-Writing-Assistant | 将构思、设定、章节、审核与返修串成闭环 |
-| 多 Agent 世界推演 | Xiaoyangy/novel-studio | 让人物基于目标、知识和约束采取行动，形成事件因果 |
-| 中文网文创作方法 | chinese-novelist-skill | 形成符合中文连载节奏的章节规划、悬念与自检规范 |
-| 小说 IDE 与结构化资料 | Nova Novel | 管理角色、地点、势力、物品和剧情分支 |
-| 本地正史/状态管理 | bbaz123/novel-studio | 追踪人物状态、伏笔与设定变更，减少跨卷矛盾 |
-| CLI 连载工作流 | NovelCraft | 评估轻量、可脚本化的章节生产方式 |
-| 结构诊断与记忆 | Grizzly | 研究自动诊断与长期创作上下文 |
-| 编辑器集成 | novel-companion-bida | 评估将 AI 辅助写作嵌入日常编辑器的成本 |
-| Agent 工程化 | novel-agent-harness | 研究 Agent 运行边界、编辑/翻译任务与工具调用 |
+| AI Novel Writer | 合并到 Pagekin | Pagekin README 明确说明是其原名。 |
+| Biz Novel Studio | 合并到 `ExplosiveCoderflome/AI-Novel-Writing-Assistant` | README 产品名与仓库 slug 不同，是同一项目。 |
+| Chinese-WebNovel-Skill | 暂不收录 | 未确认唯一官方仓库。 |
+| Easy Writing | 暂不收录 | 名称过于宽泛，未确认具体小说项目仓库。 |
+| Goink | 暂不收录 | 未确认唯一官方仓库及小说创作定位。 |
+| Vela | 暂不收录 | 同名项目较多，未确认对应的 AI 小说仓库。 |
+| NovelClaw | 暂不收录 | 未确认唯一官方仓库。 |
+| QianBi-Novel | 暂不收录 | 未确认唯一官方仓库。 |
+| obsidian-knowledge-vault | 暂不收录 | 提供的仓库地址本次 GitHub 搜索未找到。 |
+| `EthanYoQ/AI-Novel-Writer` | 不单独列项 | 旧名称指向 Pagekin 产品，不应与 Pagekin 重复计数；正式仓库入口采用 `EthanYoQ/Pagekin`。 |
 
-**建议排序调整：** 在完成安装和同一组长篇样章测试前，优先把 Nova Novel 与 bbaz123/novel-studio 加入实测候选，而不是直接断言其优于既有项目。对百万字级创作系统，最终应以“跨章节事实召回准确率、人物状态一致性、伏笔追踪完整度、审稿定位准确率、修改可回滚性、部署稳定性和单位章节成本”进行横向评分。
+## 6. 一年窗口与开源属性的正确解释
+
+### 时间分类
+
+- **窗口内创建：18 个**。以 GitHub `created_at` 在 2025-12-04 至 2026-12-04 为判断依据。
+- **窗口外创建但窗口内持续更新：1 个**。Biz Novel Studio 仓库创建于 2025-02-18，最近推送为 2026-12-04。它可作为活跃项目参考，但不能放进“最近一年新建”项目数量。
+- “最近推送”只代表仓库有提交，不代表功能成熟；Stars 多也不代表代码质量高。
+
+### 开源与模型成本
+
+- **开源协议不等于免费模型**：多数项目需要用户自行配置模型 API；是否支持 Ollama/本地模型，应逐个查看配置和适配器。
+- **本地优先不等于完全离线**：如果调用云模型，正文、设定和提示词仍可能发送给第三方服务。
+- **Skill/提示词仓库也是代码资产，但不等同于完整软件**：chinese-novelist-skill、Oh Story、Grizzly 等应与桌面 IDE 或完整生产引擎分开比较。
+- **Autonovel 未发现 LICENSE**：公开可读不等于授权开源，未取得明确许可前不要复制、修改或用于商业产品。
+- **AuthorAI**：GitHub API 未自动识别 SPDX 许可证，但仓库存在 MIT LICENSE 文件；以该文件为准。
+- **商业化前**：除主项目 LICENSE 外，还需检查模型服务条款、素材/字体/模型权重许可证及依赖包许可证。
+
+## 7. 统一实测标准
+
+对 8 个优先候选使用同一组《人间养真录》脱敏样章与设定测试，不按宣传功能直接打分。
+
+| 测试项 | 测试方法 | 关键指标 |
+|---|---|---|
+| 早期事实召回 | 随机抽取前卷事实，在后卷上下文提问 | 事实准确率、来源定位率 |
+| 人物状态连续性 | 测试境界、年龄、伤势、物品、关系变化 | 状态更新正确率、冲突漏检率 |
+| 角色认知边界 | 给角色不同信息集，测试是否越权知情 | 未知信息泄漏率 |
+| 事件因果 | 给定角色目标和约束，生成多章行动 | 因果完整度、角色动机一致性 |
+| 伏笔管理 | 输入埋设、强化、回收和未回收伏笔 | 漏追踪率、误标回收率 |
+| 时间线校验 | 注入日期、年龄、路程和事件顺序错误 | 冲突检出率、误报率 |
+| 审稿定位 | 注入设定冲突、重复信息、人物 OOC | 问题定位准确率、可执行性 |
+| 修订安全 | 对正文提出修改，检查是否覆盖原稿 | 版本保留率、回滚成功率 |
+| 长任务恢复 | 中断生成/审核流程后恢复 | 恢复成功率、重复执行副作用 |
+| 成本与部署 | 固定模型、固定输入输出预算 | 单章成本、延迟、部署复杂度 |
+
+## 8. 持续维护规则
+
+1. 一个 GitHub 仓库只保留一个主条目；产品别名、旧名称、子命令和 UI 入口不重复计数。
+2. 同名仓库必须显示 owner/repo；不同 owner 的独立仓库不能因名称相同而合并。
+3. 每次更新都记录核验日期、`created_at`、`pushed_at`、Stars、Forks 和 LICENSE。
+4. 严格区分“窗口内创建”“窗口内首次公开”“窗口内仍活跃”。
+5. 把 README 宣称、代码可见、测试通过、实际部署验证分成不同证据等级。
+6. 删除项目时保留简短去重/排除说明，避免未来再次把旧别名加入清单。
+
+---
+
+**本次整理结论：** 以唯一仓库为单位，正式保留 19 个项目；18 个在严格一年窗口内创建，1 个（Biz Novel Studio）虽持续更新但创建时间早于窗口。Pagekin/AI Novel Writer、Biz Novel Studio/AI-Novel-Writing-Assistant 均已合并；两个不同所有者的 novel-studio 则明确保留为两个独立项目。
