@@ -158,3 +158,65 @@
 - 数据存储方式、模型接口、向量库、部署方式及隐私风险。
 
 **更新原则：** 先核实仓库身份和当前代码，再评价功能；把“已实现”“实验性”“路线图”分开记录。许可证、活跃度和 Stars 均为动态信息，更新文档时注明核验日期。
+
+
+## 8. 补充候选：2025-12-04 至 2026-12-04 检索窗口
+
+本节纳入用户补充的候选项目。GitHub 仓库搜索已确认下列仓库地址对应公开仓库（检索日期：2026-12-04）；但仓库存在不等于项目已完成代码审查，也不自动证明其创建于本节所列的一年窗口。**创建日期、近一年提交活跃度、许可证、Stars/Forks、README 功能与可运行性仍须逐项核验**，因此不沿用未经独立复核的数字和许可证声明。
+
+### 8.1 优先候选
+
+| 项目 | 仓库 | 对话中提供的定位 | 研究重点 | 状态 |
+|---|---|---|---|---|
+| AI-Novel-Writing-Assistant | <https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant> | 全流程小说生产、多 Agent、世界观、RAG、章节审核 | 从创意到章节的生产链路、RAG、审稿回写 | 仓库入口已列入前文；功能/许可证待代码核验 |
+| novel-studio（Xiaoyangy） | <https://github.com/Xiaoyangy/novel-studio> | Go、多 Agent 世界推演、角色决策、长程记忆、正史管理 | 角色 Agent、事件因果、状态持久化、断点恢复 | 与下方 bbaz123/novel-studio 是不同仓库 |
+| chinese-novelist-skill | <https://github.com/PenglongHuang/chinese-novelist-skill> | 中文小说生成、分批章节生产、创作记忆、悬念设计 | 中文网文方法、Skill 编排、自动校验 | 创建日期和 MIT 声明需以 GitHub 元数据及 LICENSE 复核 |
+| Nova Novel | <https://github.com/nyhxiaoning/nova-novel> | 小说 IDE、Agent、互动故事、剧情分支、结构化资料库 | 世界观/角色/地点/势力/物品模型、分支叙事、版本管理 | 已确认公开仓库入口；Beta 版本号及功能范围待 Release/代码核验 |
+| novel-studio（bbaz123） | <https://github.com/bbaz123/novel-studio> | 本地优先、Node.js + SQLite，聚焦人物状态、伏笔与世界观连续性 | 本地数据模型、正史与伏笔追踪、状态一致性检查 | 已确认公开仓库；默认分支为 Experimental-Version-v1.0，须特别核查实验分支成熟度 |
+
+### 8.2 其他候选项目
+
+以下仓库地址已通过 GitHub 仓库搜索确认存在且公开；其余功能描述来自本次补充材料，仍应以 README 和代码为准。
+
+| 项目 | 仓库 | 候选用途 | 初步核验备注 |
+|---|---|---|---|
+| NovelCraft | <https://github.com/Qziky/NovelCraft> | 中文长篇小说 CLI、大纲与逐章写作 | 公开仓库；需核对语言、CLI 工作流和近一年提交 |
+| Grizzly | <https://github.com/HarishDvs/Grizzly> | 小说结构诊断、创作记忆 | 公开仓库；需确认是否专为小说创作设计 |
+| AuthorAI | <https://github.com/KT-Society/AuthorAI> | 本地 AI 作者工作台、世界观、角色与审稿 | 公开仓库；需核对本地运行方式、模型依赖和审稿实现 |
+| novel-companion-bida | <https://github.com/nex-coding2/novel-companion-bida> | VS Code 小说创作辅助 | 公开仓库；需检查扩展形态、兼容版本与维护情况 |
+| ai-webnovel-writing-platform | <https://github.com/xihabaike-glitch/ai-webnovel-writing-platform> | 多模型编辑、网文工作流与质量检查 | 公开仓库；需验证工作流是否完整、质量检查是否可复现 |
+| novel-agent-harness | <https://github.com/shoestealerz/novel-agent-harness> | 长篇小说 Agent、编辑与翻译 | 公开仓库；默认分支为 dev，需确认开发状态及部署说明 |
+
+### 8.3 暂未确认的候选
+
+- **obsidian-knowledge-vault**：补充材料给出的地址为 <https://github.com/zhouqun197746/obsidian-knowledge-vault>。本次 GitHub 仓库搜索未能确认该仓库，暂不列为已确认项目。可从 <https://github.com/search?q=obsidian-knowledge-vault&type=repositories> 继续查找并核对所有者、仓库状态及其与 AI 小说编排的关系。
+
+### 8.4 一年窗口的严格筛选规则
+
+本专题的时间窗口为 **2025-12-04 至 2026-12-04**。后续维护时应把项目分成三类，避免将“最近有更新”误判为“最近一年新开源”：
+
+1. **窗口内新建**：GitHub `created_at` 落在上述区间，且能确认仓库公开可访问。
+2. **窗口内首次开源/公开**：仓库可能更早创建，但能找到窗口内首次公开、首次发布或首次开放源代码的可靠证据；需记录证据来源。
+3. **窗口内持续活跃**：仓库创建或开源时间更早，但近一年有实质性提交、Release 或维护活动。此类项目可纳入参考池，但不得标注为“最近一年新开源”。
+
+对每个项目还应单独标记：
+- **开源完整度**：完整开源、部分开源/源码可见但关键服务闭源、仅提供 Skill/提示词、仅开放客户端。
+- **运行依赖**：是否必须配置付费模型 API；是否支持本地模型；是否依赖云端专有服务。
+- **商业使用边界**：以当前 LICENSE 和第三方依赖许可证为准；README 中写“free”不代表开源，也不代表可自由商用。
+- **能力证据等级**：README 宣称、代码可见、测试通过、实际部署验证，四者分别记录。
+
+### 8.5 更新后的重点技术对照
+
+| 技术方向 | 首要研究对象 | 对《人间养真录》的潜在价值 |
+|---|---|---|
+| 全流程小说生产 | AI-Novel-Writing-Assistant | 将构思、设定、章节、审核与返修串成闭环 |
+| 多 Agent 世界推演 | Xiaoyangy/novel-studio | 让人物基于目标、知识和约束采取行动，形成事件因果 |
+| 中文网文创作方法 | chinese-novelist-skill | 形成符合中文连载节奏的章节规划、悬念与自检规范 |
+| 小说 IDE 与结构化资料 | Nova Novel | 管理角色、地点、势力、物品和剧情分支 |
+| 本地正史/状态管理 | bbaz123/novel-studio | 追踪人物状态、伏笔与设定变更，减少跨卷矛盾 |
+| CLI 连载工作流 | NovelCraft | 评估轻量、可脚本化的章节生产方式 |
+| 结构诊断与记忆 | Grizzly | 研究自动诊断与长期创作上下文 |
+| 编辑器集成 | novel-companion-bida | 评估将 AI 辅助写作嵌入日常编辑器的成本 |
+| Agent 工程化 | novel-agent-harness | 研究 Agent 运行边界、编辑/翻译任务与工具调用 |
+
+**建议排序调整：** 在完成安装和同一组长篇样章测试前，优先把 Nova Novel 与 bbaz123/novel-studio 加入实测候选，而不是直接断言其优于既有项目。对百万字级创作系统，最终应以“跨章节事实召回准确率、人物状态一致性、伏笔追踪完整度、审稿定位准确率、修改可回滚性、部署稳定性和单位章节成本”进行横向评分。
